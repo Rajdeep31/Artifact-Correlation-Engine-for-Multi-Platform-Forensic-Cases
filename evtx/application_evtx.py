@@ -5,7 +5,7 @@ import json
 
 # Path to Application.evtx
 evtx_file = r"C:\Windows\System32\winevt\Logs\Application.evtx"
-target_date = datetime(2025, 8, 30).date()  # change date as needed
+target_date = datetime(2025, 10, 8).date()  # change date as needed
 
 # Relevant Application event IDs (customize as per project needs)
 relevant_event_ids = {"1000", "1001", "1002", "1026", "1023"}  
@@ -62,7 +62,7 @@ with Evtx(evtx_file) as log:
         normalized_events.append(event)
 
 # Save to JSON
-with open("normalized_application_events.json", "w", encoding="utf-8") as f:
+with open("../exports/evtx/normalized_application_events.json", "w", encoding="utf-8") as f:
     json.dump(normalized_events, f, indent=4)
 
 print("[+] Application events JSON saved!")

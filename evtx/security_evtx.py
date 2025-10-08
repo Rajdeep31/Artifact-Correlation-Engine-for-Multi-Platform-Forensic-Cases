@@ -7,7 +7,7 @@ import json  # For JSON output
 evtx_file = r"C:\Windows\System32\winevt\Logs\Security.evtx"
 
 # Target date for filtering
-target_date = datetime(2025, 8, 30).date()
+target_date = datetime(2025, 10, 8).date()
 
 # Relevant EventIDs
 relevant_event_ids = {"4624", "4625", "4672", "4688", "1100", "4648"}
@@ -101,7 +101,7 @@ with Evtx(evtx_file) as log:
         normalized_events.append(event)
 
 # --- Save to JSON ---
-output_file = "normalized_windows_events.json"
+output_file = "../exports/evtx/normalized_windows_events.json"
 with open(output_file, "w", encoding="utf-8") as f:
     json.dump(normalized_events, f, indent=4)
 

@@ -5,7 +5,7 @@ import json
 import re  # for cleaning strings
 
 evtx_file = r"C:\Windows\System32\winevt\Logs\System.evtx"
-target_date = datetime(2025, 8, 27).date()  # change as needed
+target_date = datetime(2025, 10, 8).date()  # change as needed
 
 # Relevant System Event IDs
 relevant_event_ids = {"6005", "6006", "6008", "7001", "7036"}
@@ -93,7 +93,7 @@ with Evtx(evtx_file) as log:
         normalized_events.append(event)
 
 # Save to JSON
-with open("normalized_system_events.json", "w", encoding="utf-8") as f:
+with open("../exports/evtx/normalized_system_events.json", "w", encoding="utf-8") as f:
     json.dump(normalized_events, f, indent=4)
 
 print(f"[+] System events JSON saved! Total events: {len(normalized_events)}")
