@@ -1,7 +1,8 @@
 from Evtx.Evtx import Evtx
 import xml.etree.ElementTree as ET
 from datetime import datetime
-import json  # For JSON output
+import json
+import os  # for path management
 
 # Path to your EVTX file
 evtx_file = r"C:\Windows\System32\winevt\Logs\Security.evtx"
@@ -100,8 +101,11 @@ with Evtx(evtx_file) as log:
         }
         normalized_events.append(event)
 
-# --- Save to JSON ---
-output_file = "../exports/evtx/normalized_windows_events.json"
+# --- Save to JSON in exports/evtx ---
+output_dir = os.path.join("exports", "evtx")
+os.makedirs(output_dir, exist_ok=True)  # create folder if it doesn't exist
+output_file = os.path.join(output_dir, "normalized_windows_events.json")
+
 with open(output_file, "w", encoding="utf-8") as f:
     json.dump(normalized_events, f, indent=4)
 
